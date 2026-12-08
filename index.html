@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Noivado · Graça &amp; Hernâni</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdf7;--card:#fff;--ink:#3d3420;--mute:#7d6f4f;--gold:#b8921f;--gold2:#e3c25a;--gold3:#f6ecc8;--line:#eadfb7;--ok:#4f7a2a;--no:#a3472f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Montserrat,system-ui,sans-serif}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 14px;justify-content:center;border-bottom:1px solid var(--line)}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mute);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:99px;border:1px solid transparent}
+nav a.on{color:var(--gold);border-color:var(--gold2);background:var(--gold3)}
+main{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+.hero{text-align:center;padding:34px 18px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(circle at 50% 0,var(--gold3),var(--card) 62%);position:relative}
+.hero:before{content:"";position:absolute;inset:8px;border:1px solid var(--gold2);border-radius:16px;opacity:.55;pointer-events:none}
+.mono{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:38px;color:var(--gold);border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--gold2),var(--gold),#f3e3a0) border-box}
+.kick{letter-spacing:.35em;text-transform:uppercase;font-size:11.5px;color:var(--gold)}
+.names{font-size:clamp(30px,7vw,46px);line-height:1.12;margin:10px 0;font-weight:600}
+.amp{display:block;font-style:italic;color:var(--gold);font-size:.7em}
+.date{font-size:22px;letter-spacing:.12em;color:var(--gold);margin:6px 0 0}
+.cd{display:flex;gap:10px;justify-content:center;margin:20px 0}
+.cd div{min-width:64px;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.cd b{display:block;font-size:24px;color:var(--gold)}.cd span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.btn{font:600 13px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:0;border-radius:99px;padding:11px 20px;cursor:pointer;color:#2c2208;background:linear-gradient(135deg,#f3e3a0,var(--gold2) 50%,#c9a227);text-decoration:none;display:inline-block}
+.btn.o{background:none;color:var(--gold);border:1px solid var(--gold2)}.btn.s{padding:6px 12px;font-size:11px}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px;margin-top:18px}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;margin:0 0 4px;font-weight:600}
+.sub{color:var(--mute);margin:0 0 14px}.gold{color:var(--gold)}
+input,textarea{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1 1 140px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.stats div{text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px 2px}.stats b{display:block;font-size:22px;color:var(--gold)}.stats span{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.g{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.g .n{flex:1 1 170px;min-width:0}.g small{color:var(--mute)}.g input{width:74px}
+.tag{font-size:11px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}.tag.y{color:var(--ok);border-color:var(--ok)}.tag.x{color:var(--no);border-color:var(--no)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
+.grid figure{margin:0}.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}.grid figcaption{font-size:11px;color:var(--mute)}
+.note{font-size:12.5px;color:var(--mute);margin-top:10px}
+.tw{overflow-x:auto;margin-top:10px}table{border-collapse:collapse;width:100%;min-width:480px;font-size:13.5px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:var(--gold3)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="app"></main>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* >>> PREENCHER (ver LEIA-ME.txt) <<< */
+const CFG={url:"https://udrxcpapzvvkogzsknph.supabase.co",key:"sb_publishable_lTJ9L-uqc_FPWBzhvuvEHQ_tLKOb0I-"};
+const sb=CFG.url.startsWith("COLE")?null:supabase.createClient(CFG.url,CFG.key);
+
+const $=s=>document.querySelector(s);
+function h(t,a={},...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==="class")e.className=v;else if(x.startsWith("on"))e.addEventListener(x.slice(2),v);else e.setAttribute(x,v)}k.flat().forEach(c=>{if(c===false||c==null)return;e.append(c.nodeType?c:document.createTextNode(c))});return e}
+const DEF={n1:"Graça Martins Colimão",n2:"Hernâni Miranda Monteiro Da Mota",date:"2027-01-23",place:"Matola Rio",msg:"Com a bênção de Deus e o carinho das nossas famílias, temos a alegria de convidar-vos para celebrar connosco o nosso noivado."};
+const S={cfg:{...DEF},guests:{},rsvp:{},checkin:{},photos:[],admin:false,draft:{},q:"",lock:"",sig:"",done:null,f:"all"};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.opacity=0,2800)};
+const inp=(k,ph,type="text")=>h("input",{id:"d_"+k,type,placeholder:ph,value:S.draft[k]??"",oninput:e=>S.draft[k]=e.target.value});
+const base=()=>location.href.split("#")[0];
+const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+function fmt(d){const[y,m,x]=d.split("-").map(Number);return`${["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"][new Date(y,m-1,x).getDay()]}, ${x} de ${MESES[m-1]} de ${y}`}
+const newCode=()=>Array.from({length:6},()=>"abcdefghjkmnpqrstuvwxyz23456789"[Math.random()*31|0]).join("");
+const norm=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const st=c=>S.rsvp[c]?.status;
+const dt=t=>t?new Date(t).toLocaleString("pt-PT",{dateStyle:"short",timeStyle:"short"}):"—";
+const header=(t,d)=>[h("h2",{},t),h("p",{class:"sub"},d)];
+const tagOf=s=>h("span",{class:"tag "+(s==="yes"?"y":s==="no"?"x":"")},s==="yes"?"Confirmou":s==="no"?"Recusou":"Pendente");
+const err=r=>{if(r&&r.error){toast("Erro: "+r.error.message);return true}return false};
+function login(){return h("div",{class:"card"},...header("Área reservada","Entre com a conta dos noivos ou da equipa de protocolo."),
+  h("div",{class:"row"},inp("em","Email","email"),inp("pw","Palavra-passe","password")),
+  h("button",{class:"btn",onclick:async()=>{if(!sb)return;const r=await sb.auth.signInWithPassword({email:(S.draft.em||"").trim(),password:S.draft.pw||""});toast(r.error?"Dados incorrectos.":"Sessão iniciada.")}},"Entrar"))}
+const logout=()=>h("button",{class:"btn o s",onclick:()=>sb.auth.signOut()},"Terminar sessão");
+
+/* Convite */
+function viewInvite(code){
+  const c=S.cfg,g=code&&S.guests[code],r=code&&S.rsvp[code];
+  const hero=h("section",{class:"hero"},h("div",{class:"mono serif"},"G&H"),h("div",{class:"kick"},"Convite de Noivado"),
+    h("div",{class:"names serif"},c.n1,h("span",{class:"amp"},"&"),c.n2),
+    h("div",{class:"date serif"},c.date.split("-").reverse().join(" · ")),h("div",{class:"sub",style:"margin:4px 0 0"},fmt(c.date)),
+    h("div",{class:"cd",id:"cd"}),h("p",{class:"serif",style:"font-size:20px;max-width:520px;margin:0 auto 16px"},c.msg),
+    h("div",{class:"kick",style:"margin-bottom:10px"},"Local · "+c.place),
+    h("a",{class:"btn o",href:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(c.place),target:"_blank",rel:"noopener"},"Ver localização"));
+  const box=h("div",{class:"card"});
+  if(g){box.append(...header("Querido(a) "+g.name,"Reservámos um lugar especial para si."),
+    h("p",{},"Código do convite: ",h("b",{class:"gold"},g.code.toUpperCase()),g.table?"  ·  Mesa nº ":"",g.table?h("b",{class:"gold"},String(g.table)):""));
+    if(r)box.append(h("p",{},"A sua resposta: ",h("span",{class:"tag "+(r.status==="yes"?"y":"x")},r.status==="yes"?"Presença confirmada":"Não poderá comparecer")));
+    box.append(h("div",{class:"row"},h("button",{class:"btn",onclick:()=>send(code,g.name,"yes",false)},"Confirmo a minha presença"),h("button",{class:"btn o",onclick:()=>send(code,g.name,"no",false)},"Não poderei comparecer")));
+  }else box.append(...header("O seu convite pessoal","Introduza o código individual que recebeu dos noivos."),
+    h("div",{class:"row"},inp("code","Código (ex.: k3m9xp)"),h("button",{class:"btn",onclick:()=>{const v=(S.draft.code||"").trim().toLowerCase();if(!S.guests[v])return toast("Código não encontrado.");location.hash="c-"+v}},"Abrir convite")));
+  return[hero,box,h("div",{class:"card"},...header("Partilhe as memórias do dia","Durante a celebração, carregue as suas fotografias na galeria."),h("a",{class:"btn o",href:"#fotos"},"Abrir galeria"))];
+}
+async function send(code,name,s,ext){if(!sb)return toast("Site ainda não configurado.");
+  const r=await sb.from("rsvp").upsert({code,name,status:s,ext:!!ext,at:new Date().toISOString()});if(err(r))return;S.done={name,s};await load()}
+function tick(){const el=$("#cd");if(!el)return;const[y,m,d]=S.cfg.date.split("-").map(Number);const s=Math.max(0,(new Date(y,m-1,d)-new Date())/1000|0);
+  el.replaceChildren(...[["Dias",s/86400|0],["Horas",s/3600%24|0],["Min",s/60%60|0],["Seg",s%60]].map(([l,n])=>h("div",{},h("b",{class:"serif"},String(n)),h("span",{},l))))}
+
+/* Confirmar presença (público) */
+function viewConfirm(){
+  const c=S.cfg;
+  if(S.done)return[h("div",{class:"card",style:"text-align:center"},h("div",{class:"mono serif"},S.done.s==="yes"?"✓":"♡"),h("h2",{},S.done.s==="yes"?"Presença confirmada!":"Resposta registada"),
+    h("p",{class:"sub"},S.done.s==="yes"?`Obrigado, ${S.done.name}. Esperamos por si a ${fmt(c.date)}, em ${c.place}.`:`Obrigado, ${S.done.name}. Sentiremos a sua falta.`),
+    h("button",{class:"btn o",onclick:()=>{S.done=null;S.draft.cq="";render()}},"Responder por outra pessoa"))];
+  const raw=(S.draft.cq||"").trim(),q=norm(raw);
+  const hits=q.length>=2?Object.values(S.guests).filter(g=>norm(g.name).includes(q)).slice(0,6):[];
+  const btns=(code,name,ext)=>h("div",{class:"row"},h("button",{class:"btn s",onclick:()=>send(code,name,"yes",ext)},"Confirmo presença"),h("button",{class:"btn o s",onclick:()=>send(code,name,"no",ext)},"Não poderei ir"));
+  return[h("section",{class:"hero"},h("div",{class:"kick"},"Noivado"),h("div",{class:"names serif"},c.n1,h("span",{class:"amp"},"&"),c.n2),h("div",{class:"date serif"},c.date.split("-").reverse().join(" · ")),h("div",{class:"sub"},c.place)),
+    h("div",{class:"card"},...header("Confirme a sua presença","Escreva o seu nome para encontrar o seu convite."),
+      h("input",{id:"d_cq",placeholder:"O seu nome",value:S.draft.cq??"",oninput:e=>{S.draft.cq=e.target.value;render()}}),
+      ...hits.map(g=>h("div",{class:"g"},h("div",{class:"n"},h("b",{},g.name),st(g.code)&&h("small",{}," · já respondeu")),btns(g.code,g.name,false))),
+      raw.length>=3&&!hits.length&&h("div",{class:"g"},h("div",{class:"n"},h("small",{},"Não encontrámos o nome. Confirme como: "),h("b",{},raw)),btns(S.newc||(S.newc=newCode()),raw,true)))];
+}
+
+/* Planilha */
+function rows(){const r=Object.values(S.guests).map(g=>({name:g.name,table:g.table||"",s:st(g.code)||"p",at:S.rsvp[g.code]?.at}));
+  Object.entries(S.rsvp).forEach(([c,v])=>{if(!S.guests[c]&&v.name)r.push({name:v.name,table:"",s:v.status,at:v.at})});return r.sort((a,b)=>a.name.localeCompare(b.name))}
+const SL={yes:"Confirmado",no:"Recusou",p:"Não confirmou"};
+function viewSheet(){
+  if(!S.admin)return[login()];
+  const all=rows(),f=S.f,list=f==="yes"?all.filter(x=>x.s==="yes"):f==="no"?all.filter(x=>x.s!=="yes"):all;
+  const exp=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const csv="\ufeff"+["Nome;Mesa;Estado;Respondeu em",...list.map(x=>[x.name,x.table,SL[x.s],dt(x.at)].map(q).join(";"))].join("\n");
+    const a=h("a",{href:URL.createObjectURL(new Blob([csv],{type:"text/csv"})),download:"convidados-noivado.csv"});document.body.append(a);a.click();a.remove()};
+  const fb=(k,l)=>h("button",{class:"btn s "+(f===k?"":"o"),onclick:()=>{S.f=k;render()}},l);
+  return[h("div",{class:"card"},...header("Planilha de convidados","Confirmados e não confirmados, actualizados em tempo real."),
+    h("div",{class:"stats"},...[["Total",all.length],["Confirmados",all.filter(x=>x.s==="yes").length],["Recusaram",all.filter(x=>x.s==="no").length],["Sem resposta",all.filter(x=>x.s==="p").length]].map(([l,v])=>h("div",{},h("b",{class:"serif"},String(v)),h("span",{},l)))),
+    h("div",{class:"row"},fb("all","Todos"),fb("yes","Confirmados"),fb("no","Não confirmados"),h("button",{class:"btn o s",onclick:exp},"Exportar para Excel (CSV)")),
+    h("div",{class:"tw"},h("table",{},h("thead",{},h("tr",{},...["Nº","Nome","Mesa","Estado","Respondeu em"].map(x=>h("th",{},x)))),
+      h("tbody",{},...list.map((x,i)=>h("tr",{},h("td",{},String(i+1)),h("td",{},x.name),h("td",{},String(x.table||"—")),h("td",{},h("span",{class:"tag "+(x.s==="yes"?"y":x.s==="no"?"x":"")},SL[x.s])),h("td",{},dt(x.at))))))),
+    !list.length&&h("p",{class:"note"},"Sem registos nesta lista."),h("div",{class:"row"},logout()))];
+}
+
+/* Painel dos noivos */
+function viewAdmin(){
+  if(!S.admin)return[login()];
+  const c=S.cfg;if(!("n1"in S.draft))Object.assign(S.draft,{n1:c.n1,n2:c.n2,date:c.date,place:c.place,msg:c.msg});
+  const save=async()=>{const r=await sb.from("config").upsert({id:1,n1:S.draft.n1,n2:S.draft.n2,dia:S.draft.date,place:S.draft.place,msg:S.draft.msg});if(!err(r)){toast("Informações guardadas.");load()}};
+  const add=async()=>{const name=(S.draft.gname||"").trim();if(!name)return toast("Escreva o nome do convidado.");
+    const r=await sb.from("guests").insert({code:newCode(),name,tbl:Number(S.draft.gtable)||0});if(!err(r)){S.draft.gname="";S.draft.gtable="";load();toast("Convidado registado.")}};
+  const list=Object.values(S.guests).sort((a,b)=>a.name.localeCompare(b.name)),all=rows();
+  return[h("div",{class:"card"},...header("Painel de administração dos noivos","Área reservada para gerir os principais dados e a organização dos convidados."),
+      h("div",{class:"stats"},...[["Convidados",all.length],["Confirmados",all.filter(x=>x.s==="yes").length],["Recusados",all.filter(x=>x.s==="no").length],["Pendentes",all.filter(x=>x.s==="p").length]].map(([l,v])=>h("div",{},h("b",{class:"serif"},String(v)),h("span",{},l)))),logout()),
+    h("div",{class:"card"},h("h2",{},"Dados do casamento e dos noivos"),h("div",{class:"row"},inp("n1","Noiva"),inp("n2","Noivo")),h("div",{class:"row"},inp("date","Data","date"),inp("place","Local")),
+      h("textarea",{rows:3,oninput:e=>S.draft.msg=e.target.value},S.draft.msg),h("div",{class:"row"},h("button",{class:"btn",onclick:save},"Guardar informações"))),
+    h("div",{class:"card"},h("h2",{},"Registo de convidados"),h("p",{class:"sub"},"Cada convidado recebe um código individual e um número de mesa."),
+      h("div",{class:"row"},inp("gname","Nome do convidado"),inp("gtable","Mesa nº","number"),h("button",{class:"btn",onclick:add},"Adicionar")),
+      ...list.map(g=>h("div",{class:"g"},h("div",{class:"n"},h("b",{},g.name),h("br"),h("small",{},"Código "+g.code.toUpperCase())),
+        h("input",{type:"number",min:0,value:g.table||"",placeholder:"Mesa",onchange:async e=>{err(await sb.from("guests").update({tbl:Number(e.target.value)||0}).eq("code",g.code));load()}}),tagOf(st(g.code)),
+        h("button",{class:"btn o s",onclick:()=>{const l=base()+"#c-"+g.code;(navigator.clipboard?.writeText(l)||Promise.reject()).then(()=>toast("Ligação copiada.")).catch(()=>toast(l))}},"Copiar ligação"),
+        h("button",{class:"btn o s",onclick:async()=>{if(confirm("Remover "+g.name+"?")){await sb.from("guests").delete().eq("code",g.code);load()}}},"Remover"))),
+      !list.length&&h("p",{class:"note"},"Ainda não há convidados registados."))];
+}
+
+/* Protocolo */
+function viewProt(){
+  if(!S.admin)return[login()];
+  const q=norm(S.q),list=Object.values(S.guests).filter(g=>!q||norm(g.name).includes(q)||g.code.includes(q)||String(g.table)===q).sort((a,b)=>a.name.localeCompare(b.name));
+  const ids=Object.keys(S.guests),yes=ids.filter(c=>st(c)==="yes");
+  const tog=async(g,on)=>{err(on?await sb.from("checkin").upsert({code:g.code,at:new Date().toISOString()}):await sb.from("checkin").delete().eq("code",g.code));load()};
+  return[h("div",{class:"card"},...header("Painel de protocolo","Ferramenta de apoio à equipa responsável pela recepção e controlo dos convidados."),
+    h("div",{class:"stats"},...[["Confirmados",yes.length],["Presentes",ids.filter(c=>S.checkin[c]).length],["Por chegar",yes.filter(c=>!S.checkin[c]).length],["Pendentes",ids.filter(c=>!st(c)).length]].map(([l,v])=>h("div",{},h("b",{class:"serif"},String(v)),h("span",{},l)))),
+    h("input",{id:"q",placeholder:"Procurar por nome, código ou mesa",value:S.q,oninput:e=>{S.q=e.target.value;render()}}),
+    ...list.map(g=>h("div",{class:"g"},h("div",{class:"n"},h("b",{},g.name),h("br"),h("small",{},"Código "+g.code.toUpperCase()+(g.table?" · Mesa "+g.table:" · Sem mesa"))),tagOf(st(g.code)),
+      S.checkin[g.code]?h("button",{class:"btn o s",onclick:()=>tog(g,false)},"Presente ✓ (anular)"):h("button",{class:"btn s",onclick:()=>tog(g,true)},"Registar presença"))),
+    !list.length&&h("p",{class:"note"},"Nenhum convidado encontrado."),h("div",{class:"row"},logout()))];
+}
+
+/* Fotografias */
+function viewPhotos(){
+  const up=async e=>{const fs=[...e.target.files];if(!sb||!fs.length)return;toast("A carregar "+fs.length+" foto(s)…");let ok=0;
+    for(const f of fs){try{const p=Date.now()+"-"+newCode()+"."+((f.name.split(".").pop()||"jpg").toLowerCase());const u=await sb.storage.from("fotos").upload(p,f);if(u.error)throw 0;
+      const url=sb.storage.from("fotos").getPublicUrl(p).data.publicUrl;const i=await sb.from("photos").insert({url,path:p,by_name:(S.draft.by||"").trim()});if(i.error)throw 0;ok++}catch(_){}}
+    toast(ok+" foto(s) partilhada(s).");e.target.value="";load()};
+  return[h("div",{class:"card"},...header("Painel de partilha de fotografias","Um espaço digital para reunir os registos espontâneos da celebração."),
+    h("div",{class:"row"},inp("by","O seu nome (opcional)")),
+    h("label",{class:"btn"},"Carregar fotografias",h("input",{type:"file",accept:"image/*",multiple:"",style:"display:none",onchange:up})),
+    h("p",{class:"note"},"Os convidados podem carregar fotografias do evento. As memórias do dia ficam reunidas num único espaço digital."),
+    h("div",{class:"grid"},...S.photos.map(p=>h("figure",{},h("img",{src:p.url,loading:"lazy",alt:"Fotografia do noivado"}),h("figcaption",{},p.by_name||"Convidado"),
+      S.admin&&h("button",{class:"btn o s",onclick:async()=>{await sb.from("photos").delete().eq("id",p.id);if(p.path)await sb.storage.from("fotos").remove([p.path]);load()}},"Remover")))),
+    !S.photos.length&&h("p",{class:"note"},"Ainda não há fotografias. Seja o primeiro a partilhar."))];
+}
+
+/* Router */
+function render(){
+  const f=document.activeElement,fid=f&&f.id,pos=f&&f.selectionStart;
+  const x=S.lock||location.hash.slice(1),code=x.startsWith("c-")?x.slice(2):null,cur=code!==null?"":x;
+  const tabs=[["","Convite"],["confirmar","Confirmar presença"],["planilha","Planilha"],["noivos","Painel dos noivos"],["protocolo","Protocolo"],["fotos","Fotografias"]];
+  $("#nav").style.display=S.lock?"none":"";
+  $("#nav").replaceChildren(...(S.lock?[]:tabs.map(([k,l])=>h("a",{href:"#"+k,class:cur===k?"on":""},l))));
+  const v=cur==="confirmar"?viewConfirm():cur==="planilha"?viewSheet():cur==="noivos"?viewAdmin():cur==="protocolo"?viewProt():cur==="fotos"?viewPhotos():viewInvite(code);
+  $("#app").replaceChildren(...(sb?[]:[h("div",{class:"card"},h("b",{},"Site ainda não ligado à base de dados."),h("p",{class:"note"},"Preencha o URL e a chave no topo do ficheiro index.html (ver LEIA-ME.txt)."))]),...v);
+  tick();
+  if(fid){const n=document.getElementById(fid);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}
+}
+async function load(){if(!sb)return;
+  const t=n=>sb.from(n).select("*");
+  const[g,r,c,p,f]=await Promise.all([t("guests"),t("rsvp"),t("checkin"),t("photos").order("at",{ascending:false}),t("config").eq("id",1).maybeSingle()]);
+  const sig=JSON.stringify([g.data,r.data,c.data,p.data,f.data,S.admin]);if(sig===S.sig)return;S.sig=sig;
+  S.guests={};(g.data||[]).forEach(x=>S.guests[x.code]={...x,table:x.tbl});
+  S.rsvp={};(r.data||[]).forEach(x=>S.rsvp[x.code]=x);S.checkin={};(c.data||[]).forEach(x=>S.checkin[x.code]=x);S.photos=p.data||[];
+  if(f.data)S.cfg={...DEF,...f.data,date:f.data.dia||DEF.date};
+  render();
+}
+addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+setInterval(tick,1000);
+S.lock=["#confirmar","#planilha"].includes(location.hash)?location.hash.slice(1):"";
+render();
+if(sb){
+  sb.auth.getSession().then(({data})=>{S.admin=!!data.session;load()});
+  sb.auth.onAuthStateChange((_e,s)=>{S.admin=!!s;load()});
+  sb.channel("noivado").on("postgres_changes",{event:"*",schema:"public"},()=>load()).subscribe();
+  setInterval(load,10000);
+}
+</script>
+</body>
+</html>
